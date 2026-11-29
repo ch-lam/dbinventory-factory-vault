@@ -2,7 +2,7 @@
 type: project
 created: 2026-11-21
 tags: [dbinventory, migrate, oracle]
-related: ["[[_index]]", "[[prerequis-application-110]]"]
+related: ["[[_index]]", "[[prerequis-application-110]]", "[[plsql-pieges-de-compilation]]"]
 ---
 
 # Importer un schéma sous migrate.sh
