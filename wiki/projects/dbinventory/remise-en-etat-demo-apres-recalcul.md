@@ -29,3 +29,17 @@ Ce que la procédure suppose ne correspond pas à ce qui se passe.
 4. `fixtures/checks/T_*` puis `fixtures/check_baseline.sh` **sans `--capture`** : seul un écart
    expliqué justifie de recapturer (voir [[schema-sous-migrate-sh]] pour le rôle de
    `fixtures/checks/`).
+
+## Garde-fou du bloc de suppression (`fixtures/README.md`)
+
+Le bloc SQL qui supprime l'instantané d'un recalcul est collé à la main : un `define jour`
+mal réglé sur la date du jeu détruirait le jeu lui-même.
+
+- **Why :** la date du jeu n'est écrite nulle part en dur ; c'est la plus ancienne
+  `snapshot_date` de `fact_scoring`. Le bloc la relit et refuse (`-20004`) si `jour` lui est égal.
+- **Why :** si `fact_scoring` n'a qu'une date, aucun recalcul n'existe : seule la date du jeu
+  y figure, donc refus aussi (`-20003`), sans rien supprimer.
+- Un recalcul fait le même jour que le chargement du jeu est donc indiscernable du jeu : la
+  procédure ne le traite pas, il faut recharger les fixtures sur un DEMO nettoyé.
+- Piège SQLcl : un commentaire en fin de ligne `define` fait partie de la valeur ; garder le
+  commentaire sur une ligne à part, au-dessus du `define`.
