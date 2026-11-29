@@ -2,7 +2,7 @@
 type: index
 created: 2026-11-21
 tags: [dbinventory, apex]
-related: ["[[plsql-pieges-de-compilation]]", "[[schema-sous-migrate-sh]]", "[[prerequis-application-110]]", "[[decisions-derogations-session-apex]]", "[[remise-en-etat-demo-apres-recalcul]]"]
+related: ["[[plsql-pieges-de-compilation]]", "[[schema-sous-migrate-sh]]", "[[prerequis-application-110]]", "[[decisions-derogations-session-apex]]", "[[remise-en-etat-demo-apres-recalcul]]", "[[verifier-version-deployee-demo]]"]
 ---
 
 # Projet dbinventory
@@ -14,4 +14,5 @@ Workspace APEX `DBINVENTORY` : application id 110 et schéma `DBINVENTORY`.
 - [[plsql-pieges-de-compilation]] : PLS-00231 et PLS-00204, erreurs vues seulement à la compilation.
 - [[decisions-derogations-session-apex]] : décisions sur dérogation réservées à la session APEX RSSI/DPO.
 - [[remise-en-etat-demo-apres-recalcul]] : le recalcul écrit dans 7 tables fact_*, que load_fixtures.sh n'efface pas.
+- [[verifier-version-deployee-demo]] : last_updated_on vide après import, preuve de version par md5 des CSS.
 - Transverse : [[timon-roles-et-dependances]].

@@ -2,7 +2,7 @@
 type: project
 created: 2026-11-21
 tags: [dbinventory, apex, grants]
-related: ["[[_index]]", "[[schema-sous-migrate-sh]]"]
+related: ["[[_index]]", "[[schema-sous-migrate-sh]]", "[[verifier-version-deployee-demo]]"]
 ---
 
 # Prérequis : DBMS_CRYPTO et id 110
