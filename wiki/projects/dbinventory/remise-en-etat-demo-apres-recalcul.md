@@ -2,7 +2,7 @@
 type: project
 created: 2026-11-29
 tags: [dbinventory, demo, fixtures, baseline]
-related: ["[[schema-sous-migrate-sh]]", "[[_index]]"]
+related: ["[[schema-sous-migrate-sh]]", "[[_index]]", "[[verifier-version-deployee-demo]]"]
 ---
 
 # Remise en état de DEMO après une recette qui recalcule
@@ -43,3 +43,17 @@ mal réglé sur la date du jeu détruirait le jeu lui-même.
   procédure ne le traite pas, il faut recharger les fixtures sur un DEMO nettoyé.
 - Piège SQLcl : un commentaire en fin de ligne `define` fait partie de la valeur ; garder le
   commentaire sur une ligne à part, au-dessus du `define`.
+
+## Même symptôme sans recalcul : un ticket qui retire des lignes du jeu
+
+Un ticket qui retire ou déplace des lignes du jeu de démo laisse aussi DEMO hors baseline,
+alors que personne n'a recalculé.
+
+- **Why :** `pkg_dbinv_scoring` écrit par `MERGE` sans jamais supprimer, et la date du jeu reste
+  `2026-09-01` : après `load_fixtures.sh`, les findings d'anciennes lignes survivent et
+  `check_baseline.sh` montre de faux écarts (vu au ticket sur le compte de collecte MSSQL).
+- **Méthode :** avant `load_fixtures.sh`, supprimer `fact_scoring`, `fact_compliance` et
+  `fact_control_finding` pour `snapshot_date = date '2026-09-01'`, puis relire le diff de
+  `check_baseline.sh` ; ne recapturer qu'un écart expliqué.
+- Ici la date visée est celle **du jeu** (l'inverse du bloc de suppression ci-dessus, qui
+  protège cette date) : ne pas confondre les deux procédures.
