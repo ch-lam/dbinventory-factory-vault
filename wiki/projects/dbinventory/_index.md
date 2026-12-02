@@ -2,7 +2,7 @@
 type: index
 created: 2026-11-21
 tags: [dbinventory, apex]
-related: ["[[bash-tableaux-vides-set-u]]", "[[plsql-pieges-de-compilation]]", "[[schema-sous-migrate-sh]]", "[[prerequis-application-110]]", "[[decisions-derogations-session-apex]]", "[[remise-en-etat-demo-apres-recalcul]]", "[[verifier-version-deployee-demo]]"]
+related: ["[[bash-tableaux-vides-set-u]]", "[[plsql-pieges-de-compilation]]", "[[schema-sous-migrate-sh]]", "[[prerequis-application-110]]", "[[decisions-derogations-session-apex]]", "[[remise-en-etat-demo-apres-recalcul]]", "[[verifier-version-deployee-demo]]", "[[sonde-lecture-collecte-oracle]]"]
 ---
 
 # Projet dbinventory
@@ -15,4 +15,5 @@ Workspace APEX `DBINVENTORY` : application id 110 et schéma `DBINVENTORY`.
 - [[decisions-derogations-session-apex]] : décisions sur dérogation réservées à la session APEX RSSI/DPO.
 - [[remise-en-etat-demo-apres-recalcul]] : le recalcul écrit dans 7 tables fact_*, et un jeu amputé laisse des findings périmés ; load_fixtures.sh n'efface ni l'un ni l'autre.
 - [[verifier-version-deployee-demo]] : last_updated_on vide après import, preuve de version par md5 des CSS.
+- [[sonde-lecture-collecte-oracle]] : sonde de lecture en SQL dynamique, ordre ALTER SESSION / SERVEROUTPUT, sonde muette.
 - Transverse : [[timon-roles-et-dependances]], [[bash-tableaux-vides-set-u]] (scripts livrés, bash 4.2).
